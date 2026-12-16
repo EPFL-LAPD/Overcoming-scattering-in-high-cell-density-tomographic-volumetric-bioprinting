@@ -118,7 +118,7 @@ Please also cite the original Dr.TVAM publication when using the optimization fr
 
 ## License
 
-The provided configuration and geometry files are available for academic and non-commercial use. Please refer to the [LICENSE](LICENSE) file for details.
+The provided configuration and geometry files are available for academic and non-commercial use. Please refer to the [LICENSE](https://github.com/rgl-epfl/drtvam/blob/main/LICENSE) file for details.
 
 ## Contact
 
