@@ -1,0 +1,55 @@
+{
+    "vial": {
+        "type": "cylindrical",
+        "r_int": 2.51,
+        "r_ext": 3.1818,
+        "ior": 1.514,
+        "ior_surrounding": 1.33,
+        "medium": {
+            "ior": 1.345,
+            "phase": {
+                "type": "hg",
+                "g": 0.986
+            },
+            "extinction": 0.073682723,
+            "albedo": 0.0
+        }
+    },
+    "projector": {
+        "type": "collimated",
+        "n_patterns": 300,
+        "resx": 100,
+        "resy": 150,
+        "pixel_size": 0.0409,
+        "motion": "circular",
+        "distance": 20
+    },
+    "sensor": {
+        "type": "dda",
+        "scalex": 4.499,
+        "scaley": 4.499,
+        "scalez": 6.544,
+        "film": {
+            "type": "vfilm",
+            "resx": 110,
+            "resy": 110,
+            "resz": 150
+        }
+    },
+    "target": {
+        "filename": "vascular",
+        "size": 6
+    },
+    "loss": {
+        "type": "threshold",
+        "tl": 0.6,
+        "tu": 0.9
+    },
+    "filter_radon": false,
+    "spp_ref": 256,
+    "spp_grad": 256,
+    "spp": 256,
+    "max_depth": 40,
+    "max_depth_ref": 40,
+    "n_steps": 40
+}
