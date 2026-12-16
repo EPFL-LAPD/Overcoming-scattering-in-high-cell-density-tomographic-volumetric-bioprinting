@@ -1,112 +1,129 @@
-<!-- PROJECT LOGO -->
-<br />
-<p align="center">
+# Overcoming Scattering in High-Cell-Density Tomographic Volumetric Bioprinting Using Computational Light Optimization
 
-  <h1 align="center"><a href="https://arxiv.org/abs/2608.05347">Overcoming Scattering in High-Cell-Density Tomographic Volumetric Bioprinting Using Computational Light Optimization</a></h1>
+**Qianyi Zhang, Felix Wechsler, Viola Sgarminato, Christophe Moser, and Riccardo Rizzo**
 
-  <p align="center">
-    <br />
-    <strong>Qianyi Zhang</strong>
-    ·
-    <a href="https://www.felixwechsler.science/"><strong>Felix Wechsler</strong></a>
-    ·
-    <strong>Viola Sgarminato</strong>
-    ·
-    <a href="https://people.epfl.ch/christophe.moser"><strong>Christophe Moser</strong></a>
-    ·
-    <a href="https://www.linkedin.com/in/riccardo-rizzo-phd/"><strong>Riccardo Rizzo</strong></a>
-  </p>
+Laboratory of Applied Photonics Devices (LAPD), EPFL, Switzerland
 
-  <p align="center">
-    Laboratory of Applied Photonics Devices (LAPD), EPFL, Lausanne, Switzerland
-  </p>
+[![Paper](https://img.shields.io/badge/Paper-Advanced%20Science-blue)](https://doi.org/10.1002/advs.79326)
+[![arXiv](https://img.shields.io/badge/arXiv-2608.05347-b31b1b.svg)](https://arxiv.org/abs/2608.05347)
+[![Dr.TVAM](https://img.shields.io/badge/Software-Dr.TVAM-green)](https://github.com/rgl-epfl/drtvam)
 
-  <p align="center">
-    <a href="https://arxiv.org/abs/2608.05347">
-      <img src="https://img.shields.io/badge/arXiv-2608.05347-b31b1b?style=flat-square" alt="arXiv">
-    </a>
-    <a href="https://arxiv.org/pdf/2608.05347">
-      <img src="https://img.shields.io/badge/Paper-PDF-red?style=flat-square" alt="Paper PDF">
-    </a>
-    <a href="https://github.com/rgl-epfl/drtvam">
-      <img src="https://img.shields.io/badge/Code-Dr.TVAM-blue?style=flat-square" alt="Dr.TVAM">
-    </a>
-  </p>
-</p>
+![Overview of scattering-corrected tomographic volumetric bioprinting](image.jpeg)
 
-<!-- TODO: replace overview.jpg with your teaser/overview figure -->
-<a href="">
-  <img src="overview.jpg" alt="Overview" width="100%">
-</a>
+## About this repository
 
-This repository contains the supplementary code and configuration files for the paper [*Overcoming Scattering in High-Cell-Density Tomographic Volumetric Bioprinting Using Computational Light Optimization*](https://arxiv.org/abs/2608.05347).
+This repository contains the supplementary files associated with our publication:
 
-# Abstract
+**Overcoming Scattering in High-Cell-Density Tomographic Volumetric Bioprinting Using Computational Light Optimization**, Advanced Science (2026).
 
-Tomographic volumetric additive manufacturing has emerged as a transformative 3D printing technology for rapidly fabricating complex geometries. It offers significant advantages for bioprinting due to its contactless and short process time (a few tens of seconds). However, the presence of high cell densities (>10<sup>7</sup> cells mL<sup>-1</sup>) in bioresins introduces substantial light scattering, which degrades printing resolution and fidelity, hindering the fabrication of biologically relevant microstructures such as vascular channels and cavities. To address this challenge, we utilize a computational patterning framework leveraging physically based inverse rendering to optimize light delivery in scattering environments. This method iteratively refines tomographic projections by simulating light-matter interactions in cell-laden hydrogels, enabling precise compensation for scattering effects. Experimental results demonstrate that our approach achieves 500 μm diameter vascular channels at 2×10<sup>7</sup> cells mL<sup>-1</sup>. Furthermore, we integrate this computational method with refractive index matching strategies, reducing scattering artifacts by minimizing optical mismatch between cells and the hydrogel matrix, enabling printing at 4.1×10<sup>7</sup> cells mL<sup>-1</sup>. The compatibility of these dual strategies enables unprecedented print fidelity in turbid bioresins. This advancement expands the scope of tomographic volumetric additive manufacturing for engineering functional tissues with intricate microarchitectures.
+https://doi.org/10.1002/advs.79326
 
-# Dr.TVAM
+In this work, we employ physically based inverse rendering to compensate for light scattering in high-cell-density bioresins. By incorporating experimentally measured optical properties into the optimization of tomographic projection patterns, we improve printing fidelity in highly scattering media.
 
-We used [Dr.TVAM](https://github.com/rgl-epfl/drtvam) (version X.X.X) to optimize the projection patterns in scattering bioresins. Dr.TVAM is a physically based inverse rendering framework for tomographic volumetric additive manufacturing. It is built on the Mitsuba renderer and supports printing in scattering media.
+We demonstrate the fabrication of perfusable vascular channels at a density of 2 × 10⁷ live cells/mL. By combining computational scattering correction with refractive index matching, we further extend the printable cell density to 4.1 × 10⁷ cells/mL.
+
+## Repository contents
+
+The files provided in this repository support the reproduction of the computational pattern optimization presented in the paper.
+
+- **Configuration files (`config.json`):** Parameters for the optimization of tomographic projection patterns, including the optical properties, printing geometry, and optimization settings.
+- **Geometry files (`.ply`):** Three-dimensional meshes describing the target objects and printing geometry.
+- **Projection patterns:** Tomographic projection patterns generated using the computational optimization framework.
+
+## Pattern optimization using Dr.TVAM
+
+We used [Dr.TVAM](https://github.com/rgl-epfl/drtvam), an open-source inverse rendering framework for tomographic volumetric additive manufacturing, to optimize the projection patterns.
+
+Dr.TVAM is based on the [Mitsuba renderer](https://www.mitsuba-renderer.org/) and uses physically based differentiable rendering to account for light propagation, absorption, refraction, and scattering during pattern optimization.
+
+The experimentally measured scattering coefficients and anisotropy factors of the cell-laden bioresins were incorporated into the forward light transport model.
+
+### Installation
+
+Dr.TVAM can be installed using:
 
 ```bash
-# install Dr.TVAM first (pin the version used in the paper)
-pip install drtvam==X.X.X
-
-# optimize patterns, e.g. for the vascular channels
-drtvam vascular_channels/config.json
+pip install drtvam
 ```
 
-Dr.TVAM runs multi-threaded on the CPU and also uses your CUDA GPU (and RT cores, if available). For details on the configuration file format, see the [Dr.TVAM documentation](https://drtvam.readthedocs.io/en/latest/).
+### Running the optimization
 
-# Results
+To reproduce the pattern optimization, run Dr.TVAM with the configuration file corresponding to the desired experiment:
 
-<!-- TODO: add figures -->
-<p align="center">
-  <img src="results.jpg" alt="Results placeholder" width="100%">
-</p>
+```bash
+drtvam path/to/config.json
+```
 
-# Configuration files
+The optimization of projection patterns in highly scattering media is computationally demanding. A CUDA-compatible GPU is recommended.
 
-<!-- TODO: update the folder structure to match the repository -->
-| Folder | Description |
-|---|---|
-| `vascular_channels/` | Placeholder – vascular channels at 2×10<sup>7</sup> cells mL<sup>-1</sup> |
-| `refractive_index_matching/` | Placeholder – printing at 4.1×10<sup>7</sup> cells mL<sup>-1</sup> with refractive index matching |
-| `example_3/` | Placeholder – description |
+For further information about installation, configuration parameters, and usage, please refer to the [Dr.TVAM repository](https://github.com/rgl-epfl/drtvam).
 
-Each folder contains a `config.json` and the corresponding `.ply` meshes (target, container, …).
+## Pattern upsampling
 
-# Citation
+To reduce the computational cost of the optimization, we optimized the tomographic projection patterns at a lower spatial resolution and subsequently upsampled them to the resolution required by our experimental projection system.
 
-If you use this work, please cite:
+**The patterns generated directly from the provided configuration files may therefore have a lower spatial resolution than the patterns used in the experiments.**
+
+The upsampling was performed as a post-processing step after optimization. When reproducing the experiments, this step should be taken into account.
+
+For each print, we used a set of 300 grayscale tomographic projection patterns, corresponding to an angular interval of 1.2° over a full rotation.
+
+## Reproducibility
+
+The provided configuration and geometry files allow users to reproduce the computational pattern optimization described in the publication.
+
+When adapting the files to a different experimental setup, the optical properties of the resin, container geometry, projection system, and pattern resolution should be adjusted accordingly.
+
+For further details on the experimental setup, optical characterization, bioresin preparation, and printing conditions, please refer to the published article and its Supporting Information.
+
+## Citation
+
+If you use the files provided in this repository or build upon this work, please cite our publication:
 
 ```bibtex
-@misc{zhang2026overcoming,
-  title         = {Overcoming Scattering in High-Cell-Density Tomographic Volumetric Bioprinting Using Computational Light Optimization},
-  author        = {Zhang, Qianyi and Wechsler, Felix and Sgarminato, Viola and Moser, Christophe and Rizzo, Riccardo},
-  year          = {2026},
-  eprint        = {2608.05347},
-  archivePrefix = {arXiv},
-  url           = {https://arxiv.org/abs/2608.05347}
+@article{zhang2026overcoming,
+    title   = {Overcoming Scattering in High-Cell-Density
+               Tomographic Volumetric Bioprinting Using
+               Computational Light Optimization},
+    author  = {Zhang, Qianyi and
+               Wechsler, Felix and
+               Sgarminato, Viola and
+               Moser, Christophe and
+               Rizzo, Riccardo},
+    journal = {Advanced Science},
+    year    = {2026},
+    doi     = {10.1002/advs.79326},
+    url     = {https://doi.org/10.1002/advs.79326}
 }
 ```
 
-Please also cite Dr.TVAM:
+Please also cite the original Dr.TVAM publication when using the optimization framework:
 
 ```bibtex
 @article{nicolet2024inverse,
-  author  = {Nicolet, Baptiste and Wechsler, Felix and Madrid-Wolff, Jorge and Moser, Christophe and Jakob, Wenzel},
-  title   = {Inverse Rendering for Tomographic Volumetric Additive Manufacturing},
-  journal = {Transactions on Graphics (Proceedings of SIGGRAPH Asia)},
-  volume  = {43},
-  number  = {6},
-  year    = {2024},
-  month   = {12},
-  doi     = {10.1145/3687924}
+    title   = {Inverse Rendering for Tomographic
+               Volumetric Additive Manufacturing},
+    author  = {Nicolet, Baptiste and
+               Wechsler, Felix and
+               Madrid-Wolff, Jorge and
+               Moser, Christophe and
+               Jakob, Wenzel},
+    journal = {ACM Transactions on Graphics},
+    volume  = {43},
+    number  = {6},
+    year    = {2024},
+    doi     = {10.1145/3687924}
 }
 ```
 
-# License
+## License
 
-The configuration files are compatible with [Dr.TVAM](https://github.com/rgl-epfl/drtvam) and may be used for academic, non-commercial purposes only. See [LICENSE](LICENSE) for details.
+The provided configuration and geometry files are available for academic and non-commercial use. Please refer to the [LICENSE](LICENSE) file for details.
+
+## Contact
+
+For questions regarding the computational methods, experimental procedures, or provided files, please contact the authors or open an issue in this repository.
+
+Laboratory of Applied Photonics Devices (LAPD)  
+École Polytechnique Fédérale de Lausanne (EPFL)  
+Lausanne, Switzerland
