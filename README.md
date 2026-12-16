@@ -8,7 +8,7 @@ Laboratory of Applied Photonics Devices (LAPD), EPFL, Switzerland
 [![arXiv](https://img.shields.io/badge/arXiv-2608.05347-b31b1b.svg)](https://arxiv.org/abs/2608.05347)
 [![Dr.TVAM](https://img.shields.io/badge/Software-Dr.TVAM-green)](https://github.com/rgl-epfl/drtvam)
 
-![Overview of scattering-corrected tomographic volumetric bioprinting](image.jpeg)
+![Overview of scattering-corrected tomographic volumetric bioprinting](image.png)
 
 ## About this repository
 
